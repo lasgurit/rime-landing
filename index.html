@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO -->
+    <title>RIME - Sistema de Gestión Gastronómica | GurIT</title>
+    <meta name="description" content="RIME es el software integral para restaurantes, bares y cafeterías. Gestioná mesas, pedidos, reservas y cuentas en tiempo real. Solicitá tu demo gratis.">
+    <meta name="keywords" content="sistema restaurante, software gastronomia, gestion mesas, pedidos digitales, menu qr, argentina, sistema pos restaurante">
+    <meta name="author" content="GurIT Gestión">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="RIME - Tu restaurante, simplificado">
+    <meta property="og:description" content="Gestioná mesas, pedidos y cuentas desde un solo lugar. Simple, moderno y hecho en Argentina.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rime.gurit.com">
+    <meta property="og:image" content="https://placehold.co/1200x630/9DC653/FFFFFF?text=RIME">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RIME",
+        "operatingSystem": "Web, Windows, macOS",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "ARS"
+        },
+        "description": "Sistema de gestión integral para restaurantes y locales gastronómicos.",
+        "author": {
+            "@type": "Organization",
+            "name": "GurIT Gestión",
+            "email": "lasgurit@gmail.com"
+        }
+    }
+    </script>
+
+    <!-- Favicon - Platito con cubiertos -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button (Sol/Luna) -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro">
+        <span class="toggle-icon">☀️</span>
+    </button>
+
+    <!-- Skip Link para Accesibilidad -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Navigation -->
+    <nav id="navbar" role="navigation" aria-label="Navegación principal">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="RIME - Inicio">
+                <span class="logo-text">RI<span class="logo-highlight">M</span>E</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#caracteristicas">Funcionalidades</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#demo">Demo</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="#contacto" class="cta-button desktop-only">Solicitar Demo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main id="main-content">
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">🍽️ Software para Gastronomía</span>
+                    <h1>
+                        Tu cocina en orden, tu negocio <span class="highlight">creciendo</span>
+                    </h1>
+                    <p>
+                        RIME reemplaza el caos de las anotaciones en papel con un sistema intuitivo 
+                        que a tu equipo le va a encantar usar. Simple, rápido y pensado para el ritmo argentino.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contacto" class="cta-button">Solicitar Demo Gratis</a>
+                        <a href="#caracteristicas" class="button-secondary">Ver Funcionalidades</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="app-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="mockup-title">RIME - Dashboard</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mesa-grid">
+                                <div class="mesa-card libre">
+                                    <span class="mesa-icon">🍽️</span>
+                                    <span class="mesa-num">Mesa 1</span>
+                                    <span class="mesa-status">Libre</span>
+                                </div>
+                                <div class="mesa-card ocupada">
+                                    <span class="mesa-icon">🕐</span>
+                                    <span class="mesa-num">Mesa 2</span>
+                                    <span class="mesa-status">$15.400</span>
+                                </div>
+                                <div class="mesa-card ocupada">
+                                    <span class="mesa-icon">👨‍🍳</span>
+                                    <span class="mesa-num">Mesa 3</span>
+                                    <span class="mesa-status">Preparando</span>
+                                </div>
+                                <div class="mesa-card pagada">
+                                    <span class="mesa-icon">✅</span>
+                                    <span class="mesa-num">Mesa 4</span>
+                                    <span class="mesa-status">Pagada</span>
+                                </div>
+                                <div class="mesa-card reservada">
+                                    <span class="mesa-icon">📅</span>
+                                    <span class="mesa-num">Mesa 5</span>
+                                    <span class="mesa-status">21:00hs</span>
+                                </div>
+                                <div class="mesa-card libre">
+                                    <span class="mesa-icon">🍽️</span>
+                                    <span class="mesa-num">Mesa 6</span>
+                                    <span class="mesa-status">Libre</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats" aria-label="Estadísticas">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="30">30%</div>
+                    <div class="stat-label">Más rotación de mesas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Errores de pedido</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Menos tiempo en cuentas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Sistema disponible</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="caracteristicas" aria-labelledby="features-title">
+            <div class="section-header">
+                <span class="section-badge">FUNCIONALIDADES</span>
+                <h2 id="features-title">Ingredientes para el éxito de tu local</h2>
+                <p>Herramientas diseñadas para el ritmo de la gastronomía argentina</p>
+            </div>
+            
+            <div class="features-grid">
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🪑</div>
+                    <h3>Gestión de Mesas</h3>
+                    <p>Vista clara de todas tus mesas. Sabé de un vistazo cuáles están libres, ocupadas o reservadas.</p>
+                    <ul class="feature-list">
+                        <li>Estados con colores</li>
+                        <li>Tiempo de ocupación</li>
+                        <li>Monto acumulado</li>
+                        <li>Filtros y búsqueda</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📝</div>
+                    <h3>Pedidos Digitales</h3>
+                    <p>Chau anotaciones ilegibles. Los pedidos van de la mesa a la cocina en un toque.</p>
+                    <ul class="feature-list">
+                        <li>Catálogo con búsqueda</li>
+                        <li>Categorías organizadas</li>
+                        <li>Agregar con un clic</li>
+                        <li>Total automático</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💰</div>
+                    <h3>Cuentas Flexibles</h3>
+                    <p>Cobrá parcial o total. Agregá el alias y listo. Sin errores de cálculo nunca más.</p>
+                    <ul class="feature-list">
+                        <li>Cuenta parcial</li>
+                        <li>Cuenta total</li>
+                        <li>Alias para transferencias</li>
+                        <li>Cierre automático</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📅</div>
+                    <h3>Reservaciones</h3>
+                    <p>Gestioná reservas con tolerancia. Si no llegan, el sistema te avisa y libera la mesa.</p>
+                    <ul class="feature-list">
+                        <li>Sin asignar mesa fija</li>
+                        <li>Tolerancia configurable</li>
+                        <li>Alertas automáticas</li>
+                        <li>WhatsApp integrado</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📱</div>
+                    <h3>WhatsApp Directo</h3>
+                    <p>Confirmá y cancelá reservas por WhatsApp. Un clic y el mensaje sale con toda la info.</p>
+                    <ul class="feature-list">
+                        <li>Confirmación automática</li>
+                        <li>Aviso de cancelación</li>
+                        <li>Dirección incluida</li>
+                        <li>Personalizable</li>
+                    </ul>
+                </article>
+
+                <article class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Modo Claro / Oscuro</h3>
+                    <p>Interfaz que se adapta. Modo claro para el día, oscuro para el servicio de noche.</p>
+                    <ul class="feature-list">
+                        <li>Cambio con un clic</li>
+                        <li>Recuerda tu preferencia</li>
+                        <li>Cuida tu vista</li>
+                        <li>Diseño aesthetic</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section class="demo-section" id="demo" aria-labelledby="demo-title">
+            <div class="demo-container">
+                <h2 id="demo-title">Mirá RIME en acción</h2>
+                <div class="demo-video-wrapper">
+                    <div class="demo-placeholder" id="demoPlaceholder" role="button" tabindex="0" aria-label="Reproducir demo">
+                        <div class="play-button">
+                            <span>▶</span>
+                        </div>
+                        <p>Ver cómo funciona (1 min)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits" id="beneficios" aria-labelledby="benefits-title">
+            <div class="section-header">
+                <span class="section-badge">BENEFICIOS</span>
+                <h2 id="benefits-title">Por qué elegir RIME</h2>
+                <p>Diseñado para el día a día de la gastronomía</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefits-column">
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">⚡</div>
+                        <div class="benefit-content">
+                            <h3>Rápido de Aprender</h3>
+                            <p>Tu equipo lo domina en minutos. Interfaz intuitiva sin manuales complicados.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">🎯</div>
+                        <div class="benefit-content">
+                            <h3>Cero Errores</h3>
+                            <p>El sistema calcula todo. Olvidate de las cuentas mal hechas a mano.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">👁️</div>
+                        <div class="benefit-content">
+                            <h3>Control Total</h3>
+                            <p>Sabé en todo momento qué mesas están ocupadas y cuánto llevan consumido.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="benefits-column">
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">🔒</div>
+                        <div class="benefit-content">
+                            <h3>Datos Seguros</h3>
+                            <p>Tu información en la nube. Accedé desde cualquier dispositivo, siempre.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">🇦🇷</div>
+                        <div class="benefit-content">
+                            <h3>Hecho en Argentina</h3>
+                            <p>Soporte local y pensado para la realidad de los negocios argentinos.</p>
+                        </div>
+                    </article>
+
+                    <article class="benefit-item animate-on-scroll">
+                        <div class="benefit-icon">💬</div>
+                        <div class="benefit-content">
+                            <h3>Soporte Humano</h3>
+                            <p>Escribinos y te respondemos. Nada de bots ni respuestas automáticas.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section" id="contacto" aria-labelledby="cta-title">
+            <div class="cta-content">
+                <h2 id="cta-title">¿Listo para modernizar tu local?</h2>
+                <p>Escribinos y te contamos cómo implementar RIME en tu restaurante, bar o cafetería.</p>
+                
+                <form class="contact-form" id="contactForm" aria-label="Formulario de contacto">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">WhatsApp *</label>
+                            <input type="tel" id="telefono" name="telefono" required placeholder="11 1234 5678">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="local">Nombre del local</label>
+                        <input type="text" id="local" name="local" placeholder="Tu restaurante/bar">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Contanos sobre tu negocio..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-button-white">
+                        Enviar Consulta
+                    </button>
+                </form>
+                
+                <div class="contact-alt">
+                    <p>O escribinos directo a</p>
+                    <a href="mailto:lasgurit@gmail.com" class="email-direct">lasgurit@gmail.com</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text footer-logo">RI<span class="logo-highlight">M</span>E</span>
+                <p>Sistema de gestión integral para restaurantes, bares y cafeterías. Simplificá tu operación diaria.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Producto</h4>
+                <ul>
+                    <li><a href="#caracteristicas">Funcionalidades</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="mailto:lasgurit@gmail.com">Email</a></li>
+                    <li><a href="#contacto">Consultas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-dev">
+                <p>Desarrollado por</p>
+                <a href="mailto:lasgurit@gmail.com" class="gurit-badge">
+                    <span class="gurit-name">GurIT</span>
+                    <span class="gurit-type">Gestión</span>
+                </a>
+                <a href="mailto:lasgurit@gmail.com" class="dev-email">lasgurit@gmail.com</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 RIME by GurIT Gestión. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
