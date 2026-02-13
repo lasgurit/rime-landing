@@ -1,11 +1,12 @@
 /* =====================================================
+   RIME Landing - Styles
+   GurIT Gestión | lasgurit@gmail.com
    
    Colores RIME:
    - Verde principal: #9DC653
    - Naranja (ocupada): #FABF3D  
    - Oscuro: #2E2F39
    - Blanco: #FFFFFF
-
    ===================================================== */
 
 /* ===== CSS VARIABLES ===== */
@@ -86,12 +87,6 @@ body {
 
   /* Patrón de cocina sutil */
   background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239DC653' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
-
-  /* Cursor de restaurante */
-  cursor:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' style='font-size:24px'><text y='24'>🍽️</text></svg>")
-      16 16,
-    auto;
 }
 
 body.menu-open {
@@ -145,7 +140,7 @@ h6 {
   }
 }
 
-/* ===== THEME TOGGLE (Sol/Luna) ===== */
+/* ===== THEME TOGGLE ===== */
 .theme-toggle {
   position: fixed;
   bottom: 2rem;
@@ -160,7 +155,6 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -172,6 +166,8 @@ h6 {
 }
 
 .toggle-icon {
+  font-size: 1.5rem;
+  color: var(--text);
   transition: transform 0.3s ease;
 }
 
@@ -184,7 +180,7 @@ nav {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 1001;
-  padding: 1.2rem 0;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--border);
   transition: all var(--transition);
 }
@@ -194,7 +190,7 @@ nav {
 }
 
 nav.scrolled {
-  padding: 0.8rem 0;
+  padding: 0.6rem 0;
   box-shadow: var(--shadow-sm);
 }
 
@@ -211,18 +207,18 @@ nav.scrolled {
 .logo {
   text-decoration: none;
   z-index: 1002;
+  display: flex;
+  align-items: center;
 }
 
-.logo-text {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: 0.02em;
+.logo-img {
+  height: 30px;
+  width: auto;
+  transition: transform var(--transition);
 }
 
-.logo-highlight {
-  color: var(--primary);
+.logo:hover .logo-img {
+  transform: scale(1.05);
 }
 
 /* Nav Links */
@@ -365,7 +361,9 @@ nav.scrolled {
 }
 
 .hero-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background: rgba(157, 198, 83, 0.15);
   color: var(--primary);
   padding: 0.5rem 1rem;
@@ -373,6 +371,10 @@ nav.scrolled {
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
+}
+
+.hero-badge .material-icons {
+  font-size: 1.2rem;
 }
 
 .hero h1 {
@@ -480,7 +482,7 @@ nav.scrolled {
 }
 
 .mesa-icon {
-  font-size: 1.5rem;
+  font-size: 1.8rem !important;
 }
 
 .mesa-num {
@@ -500,9 +502,17 @@ nav.scrolled {
   border-color: var(--primary);
 }
 
+.mesa-card.libre .mesa-icon {
+  color: var(--primary);
+}
+
 .mesa-card.ocupada {
   background: rgba(250, 191, 61, 0.1);
   border-color: var(--secondary);
+}
+
+.mesa-card.ocupada .mesa-icon {
+  color: var(--secondary);
 }
 
 .mesa-card.pagada {
@@ -510,9 +520,17 @@ nav.scrolled {
   border-color: var(--primary);
 }
 
+.mesa-card.pagada .mesa-icon {
+  color: var(--primary);
+}
+
 .mesa-card.reservada {
   background: rgba(99, 102, 241, 0.1);
   border-color: #6366f1;
+}
+
+.mesa-card.reservada .mesa-icon {
+  color: #6366f1;
 }
 
 /* ===== STATS SECTION ===== */
@@ -625,8 +643,19 @@ nav.scrolled {
 }
 
 .feature-icon {
-  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 1.5rem;
+}
+
+.feature-icon .material-icons {
+  font-size: 2rem;
+  color: white;
 }
 
 .feature-card h3 {
@@ -716,14 +745,21 @@ nav.scrolled {
   transition: all var(--transition);
 }
 
-.play-button span {
-  font-size: 2rem;
+.play-button .material-icons {
+  font-size: 2.5rem;
   color: white;
-  margin-left: 4px;
 }
 
 .demo-placeholder p {
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* Video iframe cuando se carga */
+.demo-video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  aspect-ratio: 16/9;
 }
 
 /* ===== BENEFITS SECTION ===== */
@@ -768,8 +804,12 @@ nav.scrolled {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
   flex-shrink: 0;
+}
+
+.benefit-icon .material-icons {
+  font-size: 1.5rem;
+  color: white;
 }
 
 .benefit-content h3 {
@@ -945,15 +985,10 @@ footer {
   margin-bottom: 3rem;
 }
 
-.footer-brand .footer-logo {
-  font-size: 2rem;
-  display: block;
+.footer-brand .footer-logo-img {
+  height: 60px;
+  width: auto;
   margin-bottom: 1rem;
-  color: white;
-}
-
-.footer-brand .logo-highlight {
-  color: var(--primary);
 }
 
 .footer-brand p {
